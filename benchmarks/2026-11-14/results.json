@@ -1,0 +1,359 @@
+{
+  "output": "C:\\Users\\fmy\\AppData\\Local\\Temp\\theo-git-benchmark-hpex9y79",
+  "results": [
+    {
+      "kind": "ls-remote",
+      "protocol": "SSH",
+      "run": 1,
+      "seconds": 3.3684,
+      "exit": 0,
+      "up_bytes": 4111,
+      "down_bytes": 4426,
+      "ok": true
+    },
+    {
+      "kind": "ls-remote",
+      "protocol": "HTTPS",
+      "run": 1,
+      "seconds": 1.1494,
+      "exit": 0,
+      "up_bytes": 1260,
+      "down_bytes": 4699,
+      "ok": true
+    },
+    {
+      "kind": "ls-remote",
+      "protocol": "HTTPS",
+      "run": 2,
+      "seconds": 1.1422,
+      "exit": 0,
+      "up_bytes": 1260,
+      "down_bytes": 4699,
+      "ok": true
+    },
+    {
+      "kind": "ls-remote",
+      "protocol": "SSH",
+      "run": 2,
+      "seconds": 3.2686,
+      "exit": 0,
+      "up_bytes": 4111,
+      "down_bytes": 4434,
+      "ok": true
+    },
+    {
+      "kind": "ls-remote",
+      "protocol": "SSH",
+      "run": 3,
+      "seconds": 3.2345,
+      "exit": 0,
+      "up_bytes": 4111,
+      "down_bytes": 4434,
+      "ok": true
+    },
+    {
+      "kind": "ls-remote",
+      "protocol": "HTTPS",
+      "run": 3,
+      "seconds": 1.1034,
+      "exit": 0,
+      "up_bytes": 1260,
+      "down_bytes": 4701,
+      "ok": true
+    },
+    {
+      "kind": "ls-remote",
+      "protocol": "HTTPS",
+      "run": 4,
+      "seconds": 1.1022,
+      "exit": 0,
+      "up_bytes": 1260,
+      "down_bytes": 4698,
+      "ok": true
+    },
+    {
+      "kind": "ls-remote",
+      "protocol": "SSH",
+      "run": 4,
+      "seconds": 3.2457,
+      "exit": 0,
+      "up_bytes": 4111,
+      "down_bytes": 4426,
+      "ok": true
+    },
+    {
+      "kind": "ls-remote",
+      "protocol": "SSH",
+      "run": 5,
+      "seconds": 3.2665,
+      "exit": 0,
+      "up_bytes": 4111,
+      "down_bytes": 4318,
+      "ok": true
+    },
+    {
+      "kind": "ls-remote",
+      "protocol": "HTTPS",
+      "run": 5,
+      "seconds": 1.1301,
+      "exit": 0,
+      "up_bytes": 1260,
+      "down_bytes": 4699,
+      "ok": true
+    },
+    {
+      "kind": "clone",
+      "protocol": "SSH",
+      "run": 1,
+      "seconds": 4.1622,
+      "exit": 0,
+      "up_bytes": 4523,
+      "down_bytes": 350726,
+      "ok": true,
+      "pack_bytes": 344495
+    },
+    {
+      "kind": "clone",
+      "protocol": "HTTPS",
+      "run": 1,
+      "seconds": 2.2022,
+      "exit": 0,
+      "up_bytes": 1891,
+      "down_bytes": 350593,
+      "ok": true,
+      "pack_bytes": 344495
+    },
+    {
+      "kind": "clone",
+      "protocol": "HTTPS",
+      "run": 2,
+      "seconds": 2.2241,
+      "exit": 0,
+      "up_bytes": 1891,
+      "down_bytes": 350568,
+      "ok": true,
+      "pack_bytes": 344495
+    },
+    {
+      "kind": "clone",
+      "protocol": "SSH",
+      "run": 2,
+      "seconds": 4.105,
+      "exit": 0,
+      "up_bytes": 4523,
+      "down_bytes": 350750,
+      "ok": true,
+      "pack_bytes": 344495
+    },
+    {
+      "kind": "clone",
+      "protocol": "SSH",
+      "run": 3,
+      "seconds": 4.0113,
+      "exit": 0,
+      "up_bytes": 4523,
+      "down_bytes": 350782,
+      "ok": true,
+      "pack_bytes": 344495
+    },
+    {
+      "kind": "clone",
+      "protocol": "HTTPS",
+      "run": 3,
+      "seconds": 2.154,
+      "exit": 0,
+      "up_bytes": 1891,
+      "down_bytes": 350589,
+      "ok": true,
+      "pack_bytes": 344495
+    },
+    {
+      "kind": "push-dry-run",
+      "protocol": "SSH",
+      "run": 1,
+      "seconds": 3.2062,
+      "exit": 0,
+      "up_bytes": 3887,
+      "down_bytes": 4202,
+      "ok": true
+    },
+    {
+      "kind": "push-dry-run",
+      "protocol": "HTTPS",
+      "run": 1,
+      "seconds": 1.0797,
+      "exit": 128,
+      "up_bytes": 769,
+      "down_bytes": 3730,
+      "ok": false,
+      "error": "fatal: Cannot prompt because user interactivity has been disabled.\nfatal: could not read Username for 'https://github.com': terminal prompts disabled\n"
+    },
+    {
+      "kind": "push-dry-run",
+      "protocol": "HTTPS",
+      "run": 2,
+      "seconds": 1.0406,
+      "exit": 128,
+      "up_bytes": 769,
+      "down_bytes": 3730,
+      "ok": false,
+      "error": "fatal: Cannot prompt because user interactivity has been disabled.\nfatal: could not read Username for 'https://github.com': terminal prompts disabled\n"
+    },
+    {
+      "kind": "push-dry-run",
+      "protocol": "SSH",
+      "run": 2,
+      "seconds": 3.1275,
+      "exit": 0,
+      "up_bytes": 3887,
+      "down_bytes": 4202,
+      "ok": true
+    },
+    {
+      "kind": "push-dry-run",
+      "protocol": "SSH",
+      "run": 3,
+      "seconds": 3.1712,
+      "exit": 0,
+      "up_bytes": 3887,
+      "down_bytes": 4202,
+      "ok": true
+    },
+    {
+      "kind": "push-dry-run",
+      "protocol": "HTTPS",
+      "run": 3,
+      "seconds": 1.0362,
+      "exit": 128,
+      "up_bytes": 769,
+      "down_bytes": 3729,
+      "ok": false,
+      "error": "fatal: Cannot prompt because user interactivity has been disabled.\nfatal: could not read Username for 'https://github.com': terminal prompts disabled\n"
+    },
+    {
+      "kind": "tls",
+      "protocol": "HTTPS",
+      "run": 1,
+      "seconds": 0.8146,
+      "exit": 0,
+      "up_bytes": 724,
+      "down_bytes": 3660,
+      "ok": true,
+      "timings": "{\"connect\":0.000951,\"tls_done\":0.578341,\"first_byte\":0.796804,\"total\":0.796850}"
+    },
+    {
+      "kind": "tls",
+      "protocol": "HTTPS",
+      "run": 2,
+      "seconds": 0.7892,
+      "exit": 0,
+      "up_bytes": 724,
+      "down_bytes": 3662,
+      "ok": true,
+      "timings": "{\"connect\":0.000419,\"tls_done\":0.560328,\"first_byte\":0.780773,\"total\":0.780821}"
+    },
+    {
+      "kind": "tls",
+      "protocol": "HTTPS",
+      "run": 3,
+      "seconds": 0.7878,
+      "exit": 0,
+      "up_bytes": 724,
+      "down_bytes": 3661,
+      "ok": true,
+      "timings": "{\"connect\":0.000420,\"tls_done\":0.558719,\"first_byte\":0.779006,\"total\":0.779050}"
+    }
+  ],
+  "summary": [
+    {
+      "kind": "ls-remote",
+      "protocol": "SSH",
+      "n": 5,
+      "median_seconds": 3.2665,
+      "min_seconds": 3.2345,
+      "max_seconds": 3.3684,
+      "median_up_bytes": 4111,
+      "median_down_bytes": 4426
+    },
+    {
+      "kind": "ls-remote",
+      "protocol": "HTTPS",
+      "n": 5,
+      "median_seconds": 1.1301,
+      "min_seconds": 1.1022,
+      "max_seconds": 1.1494,
+      "median_up_bytes": 1260,
+      "median_down_bytes": 4699
+    },
+    {
+      "kind": "clone",
+      "protocol": "SSH",
+      "n": 3,
+      "median_seconds": 4.105,
+      "min_seconds": 4.0113,
+      "max_seconds": 4.1622,
+      "median_up_bytes": 4523,
+      "median_down_bytes": 350750
+    },
+    {
+      "kind": "clone",
+      "protocol": "HTTPS",
+      "n": 3,
+      "median_seconds": 2.2022,
+      "min_seconds": 2.154,
+      "max_seconds": 2.2241,
+      "median_up_bytes": 1891,
+      "median_down_bytes": 350589
+    },
+    {
+      "kind": "push-dry-run",
+      "protocol": "SSH",
+      "n": 3,
+      "median_seconds": 3.1712,
+      "min_seconds": 3.1275,
+      "max_seconds": 3.2062,
+      "median_up_bytes": 3887,
+      "median_down_bytes": 4202
+    },
+    {
+      "kind": "tls",
+      "protocol": "HTTPS",
+      "n": 3,
+      "median_seconds": 0.7892,
+      "min_seconds": 0.7878,
+      "max_seconds": 0.8146,
+      "median_up_bytes": 724,
+      "median_down_bytes": 3661
+    }
+  ],
+  "notes": [
+    "SSH uses authenticated ssh.github.com:443 via SOCKS4A; HTTPS uses github.com:443 via SOCKS5h, same upstream proxy 127.0.0.1:1980.",
+    "Counts are bytes between local client and proxy, including SOCKS negotiation and encrypted framing, excluding TCP/IP headers.",
+    "ls-remote and clone HTTPS reads are public/anonymous; SSH reads authenticate. push-dry-run is authenticated only when credentials available.",
+    "clone --bare excludes working-tree checkout; full repository transfer is small, so total throughput is dominated by startup.",
+    "Independent processes, SSH multiplexing disabled. Sequential paired order alternates. Remote caches uncontrolled."
+  ],
+  "ssh_handshake": [
+    {
+      "run": 1,
+      "newkeys_received": 0.9861,
+      "authenticated": 2.0429,
+      "total": 2.6724,
+      "exit": 1
+    },
+    {
+      "run": 2,
+      "newkeys_received": 1.0089,
+      "authenticated": 2.0648,
+      "total": 2.7032,
+      "exit": 1
+    },
+    {
+      "run": 3,
+      "newkeys_received": 0.967,
+      "authenticated": 2.0104,
+      "total": 2.6398,
+      "exit": 1
+    }
+  ]
+}

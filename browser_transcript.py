@@ -10,16 +10,23 @@ from __future__ import annotations
 import asyncio
 import importlib.util
 import json
+import os
 import queue
 import re
 import shutil
+import subprocess
+import sys
 import threading
 import time
 from concurrent.futures import Future
 from datetime import datetime
+from pathlib import Path
 from urllib.parse import quote
 
 MCP_PACKAGE = "@browsermcp/mcp@2.5.0"
+TARGET_BROWSER = "Edge"
+EDGE_LAUNCH_TIMEOUT = 30
+EDGE_POLL_INTERVAL = 1.5
 CAPTION_TIMEOUT = 90
 MAX_AD_SECONDS = 240
 STALL_SECONDS = 20
@@ -73,16 +80,19 @@ class _MCP:
                     request = await asyncio.to_thread(self._requests.get)
                     if request is None:
                         break
-                    commands, future = request
+                    commands, allow_error, future = request
                     try:
                         result = await asyncio.wait_for(
                             session.call_tool("browser", {"commands": commands}), timeout=45
                         )
                         output = "\n".join(c.text for c in result.content if c.type == "text")
-                        if result.isError:
+                        if allow_error:
+                            future.set_result((bool(result.isError), output))
+                        elif result.isError:
                             # 不回显页面正文、请求头或带签名的字幕 URL。
                             raise RuntimeError("Browser MCP command failed: " + commands.splitlines()[-1].split(" ")[0])
-                        future.set_result(output)
+                        else:
+                            future.set_result(output)
                     except Exception as exc:
                         future.set_exception(exc)
 
@@ -90,7 +100,14 @@ class _MCP:
         if self._closed:
             raise RuntimeError("Browser MCP connection is closed")
         result = Future()
-        self._requests.put((commands, result))
+        self._requests.put((commands, False, result))
+        return result.result(timeout=55)
+
+    def call_raw(self, commands: str) -> tuple[bool, str]:
+        if self._closed:
+            raise RuntimeError("Browser MCP connection is closed")
+        result = Future()
+        self._requests.put((commands, True, result))
         return result.result(timeout=55)
 
     def close(self) -> None:
@@ -247,14 +264,139 @@ def _pick_lang(tracks: list[dict]) -> str | None:
     return (manual or english or [{"lang": None}])[0]["lang"]
 
 
+def _find_edge_executable() -> str | None:
+    env_path = os.environ.get("THEO_EDGE_PATH")
+    if env_path and Path(env_path).is_file():
+        return env_path
+    for name in ("msedge", "msedge.exe"):
+        found = shutil.which(name)
+        if found:
+            return found
+    if sys.platform == "win32":
+        try:
+            import winreg
+
+            subkey = r"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe"
+            for hive in (winreg.HKEY_LOCAL_MACHINE, winreg.HKEY_CURRENT_USER):
+                try:
+                    with winreg.OpenKey(hive, subkey) as key:
+                        value, _ = winreg.QueryValueEx(key, None)
+                        if value and Path(value).is_file():
+                            return value
+                except OSError:
+                    pass
+        except ImportError:
+            pass
+        for root_env in ("ProgramFiles(x86)", "ProgramFiles", "LocalAppData"):
+            root = os.environ.get(root_env)
+            if not root:
+                continue
+            candidate = Path(root) / "Microsoft" / "Edge" / "Application" / "msedge.exe"
+            if candidate.is_file():
+                return str(candidate)
+    return None
+
+
+def _edge_process_running() -> bool:
+    if sys.platform != "win32":
+        return False
+    try:
+        res = subprocess.run(
+            ["tasklist", "/FI", "IMAGENAME eq msedge.exe", "/NH"],
+            capture_output=True, text=True, timeout=5, check=False,
+        )
+        return "msedge.exe" in res.stdout.lower()
+    except OSError:
+        return False
+
+
+def _launch_edge() -> None:
+    exe = _find_edge_executable()
+    if not exe:
+        raise RuntimeError("Microsoft Edge executable (msedge.exe) not found")
+    kwargs: dict = {
+        "stdin": subprocess.DEVNULL,
+        "stdout": subprocess.DEVNULL,
+        "stderr": subprocess.DEVNULL,
+        "close_fds": True,
+    }
+    if sys.platform == "win32":
+        kwargs["creationflags"] = (
+            getattr(subprocess, "DETACHED_PROCESS", 0)
+            | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+        )
+    else:
+        kwargs["start_new_session"] = True
+    subprocess.Popen([exe, "--no-first-run"], **kwargs)
+
+
+def _is_edge_label(label: str) -> bool:
+    lower = label.strip().lower()
+    return (
+        lower == "edge"
+        or lower.startswith("edge ")
+        or lower == "microsoft edge"
+        or lower.startswith("microsoft edge ")
+    )
+
+
+def _parse_browser_list(output: str) -> list[dict]:
+    browsers = []
+    for line in output.splitlines():
+        match = re.match(r'^([* ])\s+(b\d+)\s+"((?:\\.|[^"\\])*)"\s+—\s+(.+)$', line)
+        if not match:
+            continue
+        try:
+            label = json.loads(f'"{match[3]}"')
+        except ValueError:
+            label = match[3]
+        browsers.append({
+            "id": match[2],
+            "label": label,
+            "status": match[4].strip(),
+            "selected": match[1] == "*",
+        })
+    return browsers
+
+
+def _select_edge(browsers: list[dict]) -> tuple[str | None, str | None]:
+    edges = [b for b in browsers if _is_edge_label(b["label"])]
+    if not edges:
+        return None, "missing"
+    usable = []
+    has_pending = False
+    has_paused = False
+    for b in edges:
+        status = b["status"].lower()
+        if status == "disconnected":
+            continue
+        if "waiting for allow" in status:
+            has_pending = True
+            continue
+        if "paused" in status:
+            has_paused = True
+            continue
+        usable.append(b)
+    if usable:
+        chosen = next((b for b in usable if b["selected"]), usable[0])
+        return chosen["id"], None
+    if has_pending:
+        return None, "pending"
+    if has_paused:
+        return None, "paused"
+    return None, "missing"
+
+
 class BrowserSession:
-    """每轮共用一个 MCP 客户端；只操作、关闭本实例创建的后台标签页。"""
+    """每轮共用一个 MCP 客户端；指定使用 Microsoft Edge，只操作、关闭本实例创建的后台标签页。"""
 
     def __init__(self) -> None:
         self._mcp = None
         self._page = self._page_vid = None
         self._state = None
         self._tabs = set()
+        self._browser_id: str | None = None
+        self._launched_edge = False
 
     @staticmethod
     def require_dependencies() -> None:
@@ -267,14 +409,73 @@ class BrowserSession:
     def available() -> bool:
         return importlib.util.find_spec("mcp") is not None and shutil.which("npx") is not None
 
-    def _command(self, commands: str) -> str:
+    def _ensure_mcp(self) -> _MCP:
         if self._mcp is None:
             self.require_dependencies()
             self._mcp = _MCP()
-        return self._mcp.call(commands)
+        return self._mcp
+
+    def _command(self, commands: str) -> str:
+        return self._ensure_mcp().call(commands)
+
+    def _list_browsers(self) -> tuple[bool, str]:
+        return self._ensure_mcp().call_raw("browser list")
+
+    def _ensure_edge(self) -> str:
+        if self._browser_id is not None:
+            return self._browser_id
+
+        def probe() -> tuple[str | None, str | None, str]:
+            is_error, output = self._list_browsers()
+            first_line = (output.splitlines() or [""])[0].strip()
+            if is_error:
+                lower = output.lower()
+                if "no browser is connected" in lower:
+                    return None, "missing", first_line
+                if "click allow" in lower or "waiting for allow" in lower:
+                    # 仅当提示明确指向 Edge、已自动启动过 Edge，或 Edge 进程已运行时判定为 Edge 待配对。
+                    if "edge" in lower or self._launched_edge or _edge_process_running():
+                        return None, "pending", output.strip()
+                    return None, "missing", first_line
+                if "paused" in lower:
+                    if "edge" in lower or self._launched_edge or _edge_process_running():
+                        return None, "paused", first_line
+                    return None, "missing", first_line
+                raise RuntimeError(f"Browser MCP error: {first_line or 'browser list failed'}")
+            edge_id, state = _select_edge(_parse_browser_list(output))
+            return edge_id, state, first_line
+
+        edge_id, state, detail = probe()
+        if edge_id is None and state == "missing":
+            if not self._launched_edge:
+                print(
+                    f"{TARGET_BROWSER} not connected to Browser MCP; launching Microsoft Edge...",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                _launch_edge()
+                self._launched_edge = True
+            deadline = time.monotonic() + EDGE_LAUNCH_TIMEOUT
+            while edge_id is None and state == "missing" and time.monotonic() < deadline:
+                time.sleep(EDGE_POLL_INTERVAL)
+                edge_id, state, detail = probe()
+
+        if edge_id is not None:
+            self._command("browser use " + edge_id)
+            self._browser_id = edge_id
+            return edge_id
+        if state == "pending":
+            raise RuntimeError(f"Microsoft Edge is waiting for Browser MCP pairing: {detail}")
+        if state == "paused":
+            raise RuntimeError("Browser MCP extension in Microsoft Edge is paused; resume it in the extension popup")
+        raise RuntimeError(
+            "Timed out waiting for Microsoft Edge to connect to Browser MCP "
+            "(ensure the Browser MCP extension is installed and enabled in Edge)"
+        )
 
     def _new_tab(self, url: str) -> str:
-        output = self._command("tab new " + url)
+        browser_id = self._ensure_edge()
+        output = self._command(f"tab new --browser {browser_id} {url}")
         match = re.search(r"— tab (\d+)", output)
         if not match:
             raise RuntimeError("Browser MCP did not return a tab ID; check the browser extension connection")
@@ -335,6 +536,7 @@ class BrowserSession:
                     failed.append(tab)
             self._mcp.close()
             self._mcp = None
+            self._browser_id = None
             if failed:
                 raise RuntimeError("Browser MCP could not close task tabs: " + ", ".join(failed))
 

@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;font-family:var(--font-sans,system-ui);color:var(--foreground)}
+.caption{font-size:13px;color:var(--muted-foreground);margin:0 0 16px;line-height:1.6}
+.group{margin:0 0 20px}.label{font-size:14px;font-weight:600;margin-bottom:8px}
+.row{display:grid;grid-template-columns:55px 1fr 66px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.track{background:var(--secondary);height:22px;border-radius:4px;overflow:hidden}.bar{height:100%;background:var(--chart-1);border-radius:4px}.ssh{background:var(--chart-2)}
+.value{font-variant-numeric:tabular-nums;text-align:right}.note{font-size:12px;color:var(--muted-foreground);line-height:1.6}
+</style>
+<p class="caption">TheoVideoSummary · 本机实测 · 2026-11-14<br>同一代理 127.0.0.1:1980，交替运行，比较独立连接的中位耗时。越短越快。</p>
+<div class="group"><div class="label">查询远端 ls-remote · 各 5 次</div>
+<div class="row"><span>SSH</span><div class="track"><div class="bar ssh" style="width:65.33%"></div></div><span class="value">3.267 秒</span></div>
+<div class="row"><span>HTTPS</span><div class="track"><div class="bar" style="width:22.60%"></div></div><span class="value">1.130 秒</span></div></div>
+<div class="group"><div class="label">完整裸克隆 clone --bare · 各 3 次</div>
+<div class="row"><span>SSH</span><div class="track"><div class="bar ssh" style="width:82.10%"></div></div><span class="value">4.105 秒</span></div>
+<div class="row"><span>HTTPS</span><div class="track"><div class="bar" style="width:44.04%"></div></div><span class="value">2.202 秒</span></div></div>
+<p class="note">相同 Git pack：344,495 字节。克隆下载量中位数：SSH 350,750 字节，HTTPS 350,589 字节，约差 0.05%。包含 SOCKS 协商与加密封装，不含 TCP/IP 包头。</p>
+<p class="note">SSH 连接 ssh.github.com:443 并认证；HTTPS 连接 github.com:443，公开仓库读取无需认证。小仓库不足以测量大文件稳态带宽。HTTPS 推送因无已保存凭据而未完成，未纳入性能比较。</p>
+</html>

@@ -17,7 +17,7 @@
    - 默认扫描频道最新 15 个视频；要补更多历史视频用 `python fetch.py --limit 40`。
    - 输出末尾的 `PENDING_SUMMARIES` 列表就是本轮要总结的视频（字幕已下载、但还没有总结）。
    - 只想看待办、不联网：`python fetch.py --status`。
-   - 所有对 YouTube 的访问（频道列表、视频详情、字幕）都通过 Python MCP 客户端调用 Browser MCP，复用其扩展连接的日常浏览器及 YouTube 登录状态，不使用任何匿名接口或重放字幕请求。无需 Playwright token、调试端口或退出浏览器。后台打开任务标签页，不切换用户当前标签页；进入视频前静音，获取字幕后立即暂停。任务结束仅关闭任务自己的标签页并断开客户端，不关闭浏览器或共享 MCP 服务。可用 `python fetch.py --check-browser` 验证连接和频道访问（不修改视频数据）。登录异常时提醒运行 `python fetch.py --login`；缺少 Python mcp、Node/npm 或扩展未连接时明确报告依赖/连接问题，不误报为未登录。长字幕分块传回并校验完整性，不使用会截断的 MCP 请求正文输出。
+   - 所有对 YouTube 的访问（频道列表、视频详情、字幕）都通过 Python MCP 客户端调用 Browser MCP，指定使用 Microsoft Edge 及其 YouTube 登录状态（若 Edge 未启动或未连接扩展则自动启动 Edge 并等待连接），不使用任何匿名接口或重放字幕请求。无需 Playwright token、调试端口或退出浏览器。后台打开任务标签页，不切换用户当前标签页；进入视频前静音，获取字幕后立即暂停。任务结束仅关闭任务自己的标签页并断开客户端，不关闭浏览器或共享 MCP 服务。可用 `python fetch.py --check-browser` 验证连接和频道访问（不修改视频数据）。登录异常时提醒运行 `python fetch.py --login`；缺少 Python mcp、Node/npm 或扩展未连接时明确报告依赖/连接问题，不误报为未登录。长字幕分块传回并校验完整性，不使用会截断的 MCP 请求正文输出。
    - 输出 `TRANSCRIPT_BLOCKED` 表示 YouTube 限流了本机 IP 的字幕请求：脚本已自动停止本轮字幕抓取且不计入失败次数，**不要**反复重试，在汇报中说明即可，下次运行会自动重试。
 
 2. **逐个总结**：对每个待总结视频

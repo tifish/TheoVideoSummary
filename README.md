@@ -6,12 +6,12 @@
 
 ## 通过 Browser MCP 访问浏览器
 
-抓取脚本通过 Python MCP 客户端调用 Browser MCP，复用扩展所连接的日常浏览器和 YouTube 登录状态。无需手动开调试端口或退出浏览器。
+抓取脚本通过 Python MCP 客户端调用 Browser MCP，指定使用 Microsoft Edge 及其 YouTube 登录状态；若 Edge 尚未启动则自动启动并等待扩展连接。无需手动开调试端口或退出浏览器。
 
 一次性准备：
 
 1. 安装 Node.js/npm，确保 `npx` 在 PATH 中可用。
-2. 在日常浏览器安装并连接 Browser MCP 扩展，登录 YouTube。
+2. 在 Microsoft Edge 安装并连接 Browser MCP 扩展，登录 YouTube。
 3. 使用 Python 3.10+ 创建 `.venv`，执行 `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`。脚本用 `npx --yes @browsermcp/mcp@2.5.0` 启动 MCP 客户端服务；首次运行需要下载该包。
 
 项目不再依赖 Python Playwright、Playwright 扩展或 `PLAYWRIGHT_MCP_EXTENSION_TOKEN`。不需要另装自动化浏览器。

@@ -86,6 +86,93 @@ class SessionTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "truncated"):
             b._eval("() => 'anything'")
 
+    def test_selects_edge_even_when_chrome_is_default(self):
+        b = BrowserSession()
+        commands = []
+        b._list_browsers = lambda: (
+            False,
+            '✓ browser list\n* b1 "Chrome" — 4 tabs\n  b2 "Edge" — 2 tabs',
+        )
+
+        def fake_command(cmd):
+            commands.append(cmd)
+            if cmd.startswith("tab new "):
+                return "✓ tab new — tab 205 in Edge"
+            return "✓ browser use b2"
+
+        b._command = fake_command
+        with patch("browser_transcript._launch_edge") as launch:
+            tab = b._new_tab("https://www.youtube.com/@theo/videos")
+        self.assertEqual(tab, "205")
+        launch.assert_not_called()
+        self.assertEqual(
+            commands,
+            ["browser use b2", "tab new --browser b2 https://www.youtube.com/@theo/videos"],
+        )
+
+    def test_launches_edge_when_only_chrome_or_none_connected(self):
+        b = BrowserSession()
+        responses = iter([
+            (True, "No browser is connected. Install the Browser MCP extension"),
+            (False, '✓ browser list\n* b1 "Chrome" — 3 tabs'),
+            (False, '✓ browser list\n* b1 "Chrome" — 3 tabs\n  b2 "Edge" — 1 tab'),
+        ])
+        b._list_browsers = lambda: next(responses)
+        commands = []
+
+        def fake_command(cmd):
+            commands.append(cmd)
+            return "✓ tab new — tab 301 in Edge" if cmd.startswith("tab new ") else "✓ browser use b2"
+
+        b._command = fake_command
+        with patch("browser_transcript._launch_edge") as launch, patch("browser_transcript.time.sleep"):
+            tab = b._new_tab("https://www.youtube.com/@theo/videos")
+        self.assertEqual(tab, "301")
+        launch.assert_called_once()
+        self.assertEqual(
+            commands,
+            ["browser use b2", "tab new --browser b2 https://www.youtube.com/@theo/videos"],
+        )
+
+    def test_edge_waiting_for_pairing_does_not_relaunch(self):
+        b = BrowserSession()
+        b._list_browsers = lambda: (
+            False,
+            '✓ browser list\n* b1 "Chrome" — 2 tabs\n  b2 "Edge" — waiting for Allow in its popup',
+        )
+        with patch("browser_transcript._launch_edge") as launch:
+            with self.assertRaisesRegex(RuntimeError, "pairing"):
+                b._ensure_edge()
+        launch.assert_not_called()
+
+    def test_single_browser_pairing_launches_edge_if_edge_not_running(self):
+        b = BrowserSession()
+        responses = iter([
+            (True, "Click Allow in the Browser MCP extension's popup. The code is 1234"),
+            (False, '✓ browser list\n  b1 "Chrome" — waiting for Allow in its popup\n* b2 "Edge" — 1 tab'),
+        ])
+        b._list_browsers = lambda: next(responses)
+        b._command = lambda _: "✓ browser use b2"
+        with (
+            patch("browser_transcript._edge_process_running", return_value=False),
+            patch("browser_transcript._launch_edge") as launch,
+            patch("browser_transcript.time.sleep"),
+        ):
+            self.assertEqual(b._ensure_edge(), "b2")
+        launch.assert_called_once()
+
+    def test_edge_launch_timeout_raises(self):
+        b = BrowserSession()
+        b._list_browsers = lambda: (True, "No browser is connected.")
+        with (
+            patch("browser_transcript._launch_edge") as launch,
+            patch("browser_transcript.EDGE_LAUNCH_TIMEOUT", 0),
+            patch("browser_transcript.time.sleep"),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "Timed out waiting for Microsoft Edge"):
+                b._ensure_edge()
+        launch.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()

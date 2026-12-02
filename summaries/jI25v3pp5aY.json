@@ -1,0 +1,91 @@
+{
+  "id": "jI25v3pp5aY",
+  "title_zh": "Google 更新 Antigravity 服务条款：回应封号风波并正式允许第三方工具集成",
+  "tldr": "针对社区对使用 Antigravity（尤其是通过 T3 Code）会导致整个 Google 账号被封的恐慌，Google 在感恩节周末不到两天内由 CEO Sundar Pichai 和 Antigravity 团队迅速澄清并更新服务条款。Theo 认为该问题已基本解决：T3 Code 通过官方二进制与 ACP 的集成方式已获正式认可，且今后违反 Antigravity 条款仅影响该服务本身而不再波及整个 Google 账号。",
+  "conclusions": [
+    {
+      "t": "00:00",
+      "text": "Theo 认为 Gemini 4 Neon 表现极其出色，尽管体积更小、成本更低，体验却远胜他此前非常不喜欢的 Carbon；Google 在模型研发端已经明显觉醒。"
+    },
+    {
+      "t": "00:33",
+      "text": "Theo 指出，Google 账号封禁的风险远高于 Claude 或 OpenAI 封号——后者大不了重新注册，但 Google 账号绑定了 YouTube 频道以及 ChatGPT、Cursor、Claude 等大量第三方登录，一旦被封足以“毁掉生活”。"
+    },
+    {
+      "t": "05:59",
+      "text": "Theo 强调违规与合规集成的界限在于接入方式：pi-antigravity 等工具通过伪造垫片绕过 OAuth 限制调用非公开端点才招致打击，而 T3 Code 是按官方设计直接调用 Google 分发的 Antigravity 二进制与 ACP，至今没有一例用户因此被封。"
+    },
+    {
+      "t": "09:51",
+      "text": "Theo 高度肯定 Google 管理层的危机响应：CEO Sundar Pichai 在感恩节周日晚 8 点后亲自发文澄清并推动改进，在账号封禁与账号安全问题上的公开表态甚至比 Anthropic CEO Dario 更多。"
+    },
+    {
+      "t": "12:34",
+      "text": "Google 在不到两天内更新 Antigravity 服务条款，明确允许开发者从其他 harness 调用 AGY harness，且违规仅限制 Antigravity 访问并提供申诉路径、绝不影响主 Google 账号；Theo 认为 T3 Code 的多工具跨 harness 混用现已获所有主流 AI 实验室正式许可。"
+    },
+    {
+      "t": "13:42",
+      "text": "Theo 判断 Google 此次迅速低头改政策的核心原因，是 Gemini 4 Neon 终于让用户真正想用 Google 的高额补贴订阅，公司不愿因风控争议断送增长势头，这也顺带倒逼 Google 修复长期糟糕的账号恢复机制。"
+    },
+    {
+      "t": "15:52",
+      "text": "Theo 呼吁 Google 下一步开放 OpenClaw（steipete 开发）等开源项目接入 Antigravity 订阅，并看好 Gemini 4 Neon 在 Hermes Agent、OpenClaw 等对话式 Agent 场景中的表现。"
+    }
+  ],
+  "key_points": [
+    {
+      "t": "00:00",
+      "text": "开场高度评价 Gemini 4 Neon，随后切入社区近期围绕“使用 Antigravity 可能导致整个 Google 账号被封”的剧烈争议。"
+    },
+    {
+      "t": "00:33",
+      "text": "回顾 Noah 吐槽封号的推文爆火（浏览量突破 550 万），说明为何开发者对 Google 账号被连坐封禁反应如此激烈。"
+    },
+    {
+      "t": "03:14",
+      "text": "追溯 9 月前情：Theo 曾发帖炮轰 Google 缺少第三方集成且封号政策过于激进，Google 员工（Varun、Jack 等）反驳称不会连坐主账号；随后 Theo 在 T3 Code 中上线了 Antigravity 的 ACP 集成。"
+    },
+    {
+      "t": "04:53",
+      "text": "梳理 11 月风波：因 Google $200 AI 订阅补贴远超面值，开发者用 pi-antigravity 等 OAuth 绕过工具接入第三方 harness 并遭到封禁；Theo 区分了 harness 与 T3 Code 的定位，说明 T3 Code 仅合规调用官方二进制。"
+    },
+    {
+      "t": "06:32",
+      "text": "11 月 28 日 Noah 账号被封引发二次恐慌，tldraw 创始人 Steve Ruiz 等人不敢再碰 Gemini 订阅；Varun 与 Logan 迅速介入，Logan 公开以个人信誉担保“一定会修复”，Theo 选择公开信任。"
+    },
+    {
+      "t": "08:10",
+      "text": "真相查明：Noah 账号很快解封，CEO Sundar Pichai 在感恩节周日晚 8 点后亲自证实，触发封锁的是老旧小号突然激活并开通试用引发的自动化安全风控，与 Antigravity 无关，同时宣布次日起扩大短信验证自助解封。"
+    },
+    {
+      "t": "10:24",
+      "text": "反驳“在 T3 Code 中跨 Agent 委托给 Antigravity 违反条款”的 FUD，引用 DeepMind 员工 Patrick 对 T3 Code 的公开背书；同时说明 Google 曾私下要求 T3 Code 停用未通过 CLI/ACP 公开的用量查询接口，双方正协作恢复用量显示功能。"
+    },
+    {
+      "t": "12:34",
+      "text": "周一晚 7 点 Varun 公布新版 Antigravity 服务条款，正式允许其他 harness 调用 AGY harness，并写明违规仅影响 Antigravity 权限且可申诉，不波及 Google 主账号；Sundar 再次发文确认已部署更多账号安全与支持改进。"
+    },
+    {
+      "t": "14:14",
+      "text": "总结新条款落地后的意义：用户可在 T3 Code 中放心混用 Claude、Codex、Antigravity、Cursor、Grok Build 等订阅；特别致谢 Patrick 持续为 T3 Code 与 Antigravity CLI/ACP 提交开源集成改进。"
+    },
+    {
+      "t": "15:52",
+      "text": "期待 OpenClaw 等更多开源项目获得 Antigravity 订阅支持，感叹 Google 在模型能力、开源生态与政策响应上全面回归正轨。"
+    }
+  ],
+  "takeaways": [
+    "使用 Google $200 AI 订阅时，应通过官方 Antigravity 分发版或合规调用其 CLI/ACP 的工具（如 T3 Code），不要使用绕过 OAuth 限制的第三方 hack 工具（如 pi-antigravity）。",
+    "现在可以在 T3 Code 中放心把 Antigravity（搭配 Gemini 4 Neon）与 Claude、Codex、Cursor、Grok Build 混用并进行跨 harness 任务委托，该用法已获新版服务条款正式允许。",
+    "避免用长期闲置的旧 Google 小号突然重新登录并触发订阅试用，以防误触自动化账号安全风控；若遇到临时锁定，可关注 Google 新扩大的短信验证自助恢复流程。"
+  ],
+  "tags": [
+    "Google",
+    "Gemini",
+    "Antigravity",
+    "T3 Code",
+    "订阅与定价",
+    "开发工作流"
+  ],
+  "sponsor": "CodeRabbit"
+}
