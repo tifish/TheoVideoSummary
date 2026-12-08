@@ -597,7 +597,20 @@
       "transcript": "transcripts/DkNUoPbqdQ4.txt",
       "transcript_attempts": 0,
       "added_at": "2026-12-05T23:36:33+00:00"
+    },
+    "z2m8RI1upl4": {
+      "id": "z2m8RI1upl4",
+      "title": "GPT-6.2 Is Destroying Your Codebase",
+      "url": "https://www.youtube.com/watch?v=z2m8RI1upl4",
+      "upload_date": "20261208",
+      "published": "2026-12-08T09:35:01+00:00",
+      "duration": 642,
+      "thumbnail": "https://i.ytimg.com/vi/z2m8RI1upl4/mqdefault.jpg",
+      "description": "Gpt 6.2 Sol and Astra are over engineering tasks so severely, I need to crash out about it\n\nThanks to WorkOS for sponsoring! Check them out here: https://soydev.link/workos\n\nWant to sponsor a video? Learn more here: https://soydev.link/sponsor-me\n\nCheck out my Twitch, Twitter, Discord more at https://t3.gg\n\nS/O @Ph4seon3 for the awesome edit 🙏\n\n#ai #programming #coding",
+      "transcript": "transcripts/z2m8RI1upl4.txt",
+      "transcript_attempts": 0,
+      "added_at": "2026-12-08T23:03:34+00:00"
     }
   },
-  "last_fetch": "2026-12-07T22:52:23+00:00"
+  "last_fetch": "2026-12-08T23:03:37+00:00"
 }
