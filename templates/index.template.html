@@ -44,14 +44,14 @@
   .thumb { flex: none; width: 200px; aspect-ratio: 16/9; border-radius: 8px; background: var(--chip) center/cover; position: relative; }
   .dur { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.75); color: #fff; font-size: 12px; padding: 0 5px; border-radius: 4px; }
   .info { min-width: 0; flex: 1; }
-  .title-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 2px; }
-  .title { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; margin: 0; }
-  .share-btn { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+  .title { font-size: 17px; font-weight: 600; margin: 0 0 2px; }
+  .share-btn { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px;
     border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--muted);
-    font: inherit; font-size: 12px; line-height: 1.4; cursor: pointer; white-space: nowrap; }
+    font-family: inherit; font-size: 12px; font-weight: 400; line-height: 1.4;
+    vertical-align: 1px; cursor: pointer; white-space: nowrap; }
   .share-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
   .share-btn.copied { border-color: var(--ok); color: var(--ok); background: var(--card); }
-  .share-btn svg { width: 13px; height: 13px; flex: none; }
+  .share-btn svg { width: 12px; height: 12px; flex: none; }
   .orig { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
   .tldr { margin: 0 0 8px; }
   .tline { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); align-items: center; }
@@ -179,10 +179,7 @@ function card(v) {
     <div class="row" data-id="${esc(v.id)}">
       <div class="thumb" style="background-image:url('${esc(v.thumbnail)}')"><span class="dur">${fmtDur(v.duration)}</span></div>
       <div class="info">
-        <div class="title-row">
-          <div class="title">${hl(v.title_zh)}</div>
-          <button type="button" class="share-btn" data-share="${esc(v.id)}" title="复制标题和链接" aria-label="分享：复制标题和链接">${SHARE_ICON}<span>分享</span></button>
-        </div>
+        <div class="title">${hl(v.title_zh)} <button type="button" class="share-btn" data-share="${esc(v.id)}" title="复制标题和链接" aria-label="分享：复制标题和链接">${SHARE_ICON}<span>分享</span></button></div>
         <div class="orig">${hl(v.title)}</div>
         <p class="tldr">${hl(v.tldr)}</p>
         <div class="tline"><span>${fmtDate(v.date)}</span>${(v.tags||[]).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>

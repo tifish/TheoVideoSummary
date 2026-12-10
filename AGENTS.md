@@ -6,6 +6,8 @@
 
 本机使用项目虚拟环境：以下所有 `python` 命令均使用 `.\.venv\Scripts\python.exe`。不要使用指向 Microsoft Store 的系统 `python` 占位程序。
 
+默认协作习惯：对本仓库代码、模板、配置或文档的任何修改，在完成校验/测试（涉及模板或总结数据时先运行 `build.py` 确保 `invalid: 0`）后，直接自动 `git commit` 并 `git push` 到 GitHub，无需再二次确认（注意不要将 `transcripts/` 等排除/临时目录入库，推送失败重试一次，不要 force push）。
+
 ## 每轮流程
 
 1. **抓取新视频与字幕**
