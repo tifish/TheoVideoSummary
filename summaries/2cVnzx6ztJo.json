@@ -1,0 +1,100 @@
+{
+  "id": "2cVnzx6ztJo",
+  "title_zh": "Google 开放 Gemini 订阅接入第三方工具：为何 200 美元月额度试点是「两头不讨好」",
+  "tldr": "Google 宣布开启 30 天试点，允许将 Gemini AI Ultra 订阅接入 Pi、OpenCode、Hermes Agent、OpenClaw、Amp 等第三方开发工具，但实测发现第三方工具的独立月额度仅为 200 美元（按 API 计价），远低于在 Antigravity 内约 10,400 美元的等效用量。Theo 批评此举缝合了 OpenAI 第三方接入形式与 Anthropic 200 美元 API 限额的各自短板，既不够日常编程使用，又会让合作工具陷入用户投诉的售后泥潭。",
+  "conclusions": [
+    {
+      "t": "01:08",
+      "text": "Theo 指出 T3 Code 未出现在 Google 第三方合作名单中并非不受支持，而是因为 T3 Code 并非独立 harness，底层通过 Antigravity 官方 ACP（Agent Client Protocol）接入，因此直接享有完整的 Gemini 订阅周额度，不受第三方小额桶限制。"
+    },
+    {
+      "t": "05:00",
+      "text": "引用 SemiAnalysis 最新数据，200 美元/月的订阅在满额使用下可换取极高 API 等效价值：Claude 约 12,000 美元、Gemini Ultra 约 10,400 美元、OpenAI 约 4,500 美元；Theo 认为与其说订阅被巨额补贴，不如说各厂商毛利率超 95% 的 API 定价严重虚高，长期看两者终将趋近。"
+    },
+    {
+      "t": "08:17",
+      "text": "Theo 认为 AI 实验室引导用户使用官方 harness（如 Claude Code、Codex、Antigravity）除了生态锁定外确有合理动因：厂商现在会针对自家 harness 专门训练模型、确保新特性（如 Gemini 的 swarm）可用，并降低第三方工具滥用子 Agent 或定时请求带来的高昂客服成本。"
+    },
+    {
+      "t": "11:00",
+      "text": "Theo 高度认可 Anthropic（以及 OpenAI）随 200 美元个人订阅每月附赠 200 美元 API 额度的做法，因为 API 密钥不受「单人使用」与特定工具限制，非常适合用于 CI 自动化、模型评测（evals）或对外服务流量。"
+    },
+    {
+      "t": "15:27",
+      "text": "经团队成员 Maria 实测，Google 未公开具体数值的第三方工具月额度恰好为 200 美元（按 API 计价），仅相当于 Antigravity 订阅等效价值（约 10,400 美元）的约 1/50；Theo 批评 Google 把 Anthropic 的 200 美元 API 限额套到了受限的第三方 harness 接入上，既不能像 API 那样自由用于评测或对外服务，也完全撑不起日常编程消耗。"
+    },
+    {
+      "t": "16:34",
+      "text": "Theo 预测首批接入的第三方合作方（如 Amp、OpenClaw、OpenCode、Pi、Hermes Agent）将集体陷入客服地狱：用户误以为自己享有完整的 Gemini Ultra 额度，很快撞墙后却会把怨气撒在第三方工具头上，而 Google 则白赚了把知名项目 Logo 贴上官网的宣传红利。"
+    },
+    {
+      "t": "17:42",
+      "text": "Theo 推测 Google 因 Gemini 4 Neon 爆火正面临严重的算力压力，但他认为正确做法是暂缓发布而非推出半成品；鉴于此次明确标注为 30 天试点、额度和规则可调，他专门拍视频公开施压，希望帮助 Google 内部懂开发者的员工推动政策纠偏。"
+    }
+  ],
+  "key_points": [
+    {
+      "t": "00:00",
+      "text": "开场肯定 Gemini 4 Neon 表现惊艳，但吐槽 Google 官方工具 Antigravity 依然体验欠佳；随后引出新闻：Google 宣布支持将 Google AI Ultra 订阅接入 Pi、Hermes Agent、Amp、OpenClaw、OpenCode 等第三方工具。"
+    },
+    {
+      "t": "01:08",
+      "text": "点出两处关键细节：T3 Code 因底层走 Antigravity 而不在该名单中；Logan 发推称这是 30 天试点，第三方 harness 仅分配「小额月度额度桶」，Theo 直言 Google 拼凑出了各家最差政策的集合体。"
+    },
+    {
+      "t": "04:27",
+      "text": "提出拆解 AI 订阅政策的三个维度——Who（谁能用）、Where（在哪用）与 How much（能用多少），并引用 SemiAnalysis 数据对比 200 美元档位订阅的等效 API 价值（Claude 约 12,000 美元、Gemini Ultra 约 10,400 美元、OpenAI 约 4,500 美元）。"
+    },
+    {
+      "t": "06:04",
+      "text": "剖析「How much」：认为 API 95%+ 的超高毛利才是失真所在，并透露自己日常工作若按 API 计价每月需超 40,000 美元，目前靠 7 个 Claude 订阅、数个 Codex 订阅和 2 个 Gemini 订阅分摊才得以维持。"
+    },
+    {
+      "t": "07:09",
+      "text": "过渡到「Where」：解释为何 200 美元在 Cursor 只能换 200 美元用量、而在 Anthropic 可换超万美元等效用量会迫使用户忍受官方客户端，同时肯定 Antigravity 的 ACP、Codex 的 App Server 与 Anthropic 的 Agent SDK 等官方扩展接口。"
+    },
+    {
+      "t": "07:43",
+      "text": "回顾 2025 年初至年中 Pi、OpenCode 曾比官方 harness 更省 token，但如今实验室已开始针对自家工具训练模型（提及 GPT-6.2 Astra、Fable 5.2、Opus 5.5、Gemini 4 Neon 等），且 Anthropic 早期封禁第三方工具也与 OpenClaw 滥发请求、OpenCode 误开 15 个子 Agent 导致客服爆单有关。"
+    },
+    {
+      "t": "09:54",
+      "text": "提及 OpenAI 曾对第三方登录最宽松（T3 Code 最初也只敢先接 Codex），并结合 Google 文档说明官方明确将 Antigravity 及其 ACP、CLI 无头模式作为获取最高周额度与完整 Gemini 4 能力的主通道，这正是 T3 Code 采用的合规路径。"
+    },
+    {
+      "t": "11:00",
+      "text": "介绍 Anthropic 200 美元 Claude 订阅每月附赠 200 美元 API 额度的福利（OpenAI 也有类似政策），举例说明自己用 Claude 的附赠 API 跑 T3 Code 评测，用 OpenAI 的附赠 API 在 GitHub CI 中自动生成版本更新摘要。"
+    },
+    {
+      "t": "12:42",
+      "text": "详解「Who」的红线：所有实验室都将个人订阅严格限定为单人使用——自己或帮用户修 bug、复制粘贴提示词、让自己的 Agent 互相触发都可以，但绝不允许他人 SSH 共享、团队拼号或接入在线产品直接服务终端用户，而 API 密钥则完全不受此限。"
+    },
+    {
+      "t": "15:27",
+      "text": "揭晓对 Google 新政的实测结果：Maria 实测第三方 harness 的月额度精确为 200 美元；Theo 痛批 Google 既没给自由可用的 API 额度，又没给真正的订阅级用量，把两套方案的缺点结合在了一起。"
+    },
+    {
+      "t": "16:34",
+      "text": "为首批第三方合作项目抱不平，认为它们很快会背负用户额度秒光的差评，而 Google 仅付出约 1/50 的额度支持就拿到了品牌联名展示，直言这种做法像退回到了「Neon 之前的 Google」。"
+    },
+    {
+      "t": "17:42",
+      "text": "指出试点说明中写明 30 天后规则与额度均可调整，呼吁 Google 倾听内部懂开发者的员工意见——要么真正做好第三方支持，要么在准备好之前暂缓上线，不要用这种尴尬的折中方案消耗好感。"
+    }
+  ],
+  "takeaways": [
+    "如果想在第三方界面中用满 Gemini AI Ultra 的完整周额度，优先选择通过 Antigravity 官方 ACP 或 CLI 无头模式集成的工具（如 T3 Code），不要依赖本次仅含 200 美元 API 等效额度的第三方试点通道。",
+    "已购买 200 美元/月 Claude 或 Codex 订阅的开发者，记得启用每月附赠的 200 美元 API 额度，将其用于 CI 自动化、评测脚本（evals）或测试型线上服务，避免额外花钱。",
+    "设计基于 AI 订阅的团队或产品工作流时，务必区分单人订阅与 API 的合规边界：个人订阅仅限本人发起的任务（含 Agent 内部协作），凡涉及多人共享或直接响应终端用户请求，应使用 API 密钥。",
+    "若正在使用 Pi、OpenCode、Hermes Agent 等合作工具体验 Gemini 订阅，可在本次 30 天试点期间向 Google 反馈额度痛点，推动其后续放宽或改为真正的 API 额度。"
+  ],
+  "tags": [
+    "Google",
+    "Gemini",
+    "Antigravity",
+    "订阅与定价",
+    "T3 Code",
+    "行业观察"
+  ],
+  "sponsor": "Blacksmith"
+}
