@@ -649,7 +649,20 @@
       "transcript": "transcripts/yvVo3eq0UKE.txt",
       "transcript_attempts": 0,
       "added_at": "2026-12-12T16:45:25+00:00"
+    },
+    "UJMrCTgJi0I": {
+      "id": "UJMrCTgJi0I",
+      "title": "This Might Change Computers Forever",
+      "url": "https://www.youtube.com/watch?v=UJMrCTgJi0I",
+      "upload_date": "20261215",
+      "published": "2026-12-15T13:00:20+00:00",
+      "duration": 1509,
+      "thumbnail": "https://i.ytimg.com/vi/UJMrCTgJi0I/mqdefault.jpg",
+      "description": "OpenAI made Skydive, an ai tool that makes your mouse and keyboard useless... so I tried controlling my Mac by voice live on stream :D\n\nThanks to Parallel for Sponsoring! Check them out here: \nhttps://soydev.link/parallel\n\nWant to sponsor a video? Learn more here: https://soydev.link/sponsor-me\n\nCheck out my Twitch, Twitter, Discord more at https://t3.gg\n\nS/O @Ph4seon3 for the awesome edit 🙏\n\n#ai #programming #openai",
+      "transcript": "transcripts/UJMrCTgJi0I.txt",
+      "transcript_attempts": 0,
+      "added_at": "2026-12-15T23:36:29+00:00"
     }
   },
-  "last_fetch": "2026-12-14T23:54:29+00:00"
+  "last_fetch": "2026-12-15T23:36:31+00:00"
 }
