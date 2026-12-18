@@ -5,7 +5,7 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-from browser_transcript import BrowserSession, _INSTALL_CAPTURE_JS
+from browser_transcript import BrowserSession, _INSTALL_CAPTURE_JS, _sanitize_mcp_error
 from fetch import Blocked, fetch_transcript
 
 
@@ -172,6 +172,51 @@ class SessionTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "Timed out waiting for Microsoft Edge"):
                 b._ensure_edge()
         launch.assert_called_once()
+
+    def test_sanitize_mcp_error_extracts_reason_and_redacts_urls(self):
+        raw = (
+            "✗ step 1: tab new --browser b1 https://www.youtube.com/watch?v=abc&sig=secret — "
+            "page.goto: Timeout 30000ms exceeded. at https://example.com/api?token=123\n"
+            "Page: https://www.youtube.com/ — \"YouTube\""
+        )
+        cleaned = _sanitize_mcp_error(raw)
+        self.assertIn("page.goto: Timeout 30000ms exceeded.", cleaned)
+        self.assertIn("<url>", cleaned)
+        self.assertNotIn("secret", cleaned)
+        self.assertNotIn("token=123", cleaned)
+
+    def test_wait_timeout_includes_stage_label(self):
+        b = BrowserSession()
+        b._eval = lambda *_: None
+        with patch("browser_transcript.time.sleep"):
+            with self.assertRaisesRegex(RuntimeError, "Timed out waiting for player state for abc \\(0s\\)"):
+                b._wait("() => null", timeout=0, label="player state for abc")
+
+    def test_new_tab_retries_once_on_timeout(self):
+        b = BrowserSession()
+        b._browser_id = "b1"
+        calls = []
+
+        def fake_command(cmd):
+            calls.append(cmd)
+            if len(calls) == 1:
+                raise RuntimeError("Browser MCP command failed: tab (page.goto: Timeout 30000ms exceeded.)")
+            if cmd == "tab close":
+                return "✓ tab close"
+            return "✓ tab new — tab 404 in Edge"
+
+        b._command = fake_command
+        with patch("browser_transcript.time.sleep"):
+            tab = b._new_tab("https://www.youtube.com/@theo/videos")
+        self.assertEqual(tab, "404")
+        self.assertEqual(
+            calls,
+            [
+                "tab new --browser b1 https://www.youtube.com/@theo/videos",
+                "tab close",
+                "tab new --browser b1 https://www.youtube.com/@theo/videos",
+            ],
+        )
 
 
 if __name__ == "__main__":

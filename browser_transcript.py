@@ -89,8 +89,13 @@ class _MCP:
                         if allow_error:
                             future.set_result((bool(result.isError), output))
                         elif result.isError:
-                            # 不回显页面正文、请求头或带签名的字幕 URL。
-                            raise RuntimeError("Browser MCP command failed: " + commands.splitlines()[-1].split(" ")[0])
+                            # 仅透出脱敏后的错误摘要，不回显页面正文、请求头或带签名的字幕 URL。
+                            cmd = commands.splitlines()[-1].split(" ")[0]
+                            detail = _sanitize_mcp_error(output)
+                            msg = f"Browser MCP command failed: {cmd}"
+                            if detail:
+                                msg += f" ({detail})"
+                            raise RuntimeError(msg)
                         else:
                             future.set_result(output)
                     except Exception as exc:
@@ -256,6 +261,18 @@ _DRIVE_PLAYER_JS = """(lang) => {
   if (button?.getAttribute('aria-pressed') !== 'true') button?.click();
   return {skip:false};
 }"""
+
+
+def _sanitize_mcp_error(output: str) -> str:
+    """提取 Browser MCP 失败行摘要并脱敏 URL，避免泄露页面正文或签名链接。"""
+    lines = [line.strip() for line in output.splitlines() if line.strip()]
+    if not lines:
+        return ""
+    target = next((line for line in lines if line.startswith("✗")), lines[0])
+    if target.startswith("✗") and "—" in target:
+        target = target.split("—", 1)[1].strip()
+    target = re.sub(r"https?://\S+", "<url>", target)
+    return target[:160]
 
 
 def _pick_lang(tracks: list[dict]) -> str | None:
@@ -475,7 +492,20 @@ class BrowserSession:
 
     def _new_tab(self, url: str) -> str:
         browser_id = self._ensure_edge()
-        output = self._command(f"tab new --browser {browser_id} {url}")
+        cmd = f"tab new --browser {browser_id} {url}"
+        try:
+            output = self._command(cmd)
+        except RuntimeError as exc:
+            if "timeout" not in str(exc).lower() and "timed out" not in str(exc).lower():
+                raise
+            # page.goto 超时时 daemon 可能已创建并选中该空标签页；仅在无当前受管页时尝试关闭，再重试一次。
+            if self._page is None:
+                try:
+                    self._command("tab close")
+                except Exception:
+                    pass
+            time.sleep(2)
+            output = self._command(cmd)
         match = re.search(r"— tab (\d+)", output)
         if not match:
             raise RuntimeError("Browser MCP did not return a tab ID; check the browser extension connection")
@@ -499,18 +529,21 @@ class BrowserSession:
         except (ValueError, KeyError) as exc:
             raise RuntimeError("Browser MCP page result was truncated or invalid") from exc
 
-    def _wait(self, function: str, args: list | None = None, timeout: float = 30):
+    def _wait(self, function: str, args: list | None = None, timeout: float = 30, label: str = "YouTube page content"):
         deadline = time.monotonic() + timeout
         while True:
             value = self._eval(function, args)
             if value:
                 return value
             if time.monotonic() >= deadline:
-                raise RuntimeError("Timed out waiting for YouTube page content")
+                raise RuntimeError(f"Timed out waiting for {label} ({timeout:g}s)")
             time.sleep(0.5)
 
     def _check_login(self) -> None:
-        value = self._wait("() => typeof window.ytcfg?.get?.('LOGGED_IN') === 'boolean' ? {loggedIn:window.ytcfg.get('LOGGED_IN')} : null")
+        value = self._wait(
+            "() => typeof window.ytcfg?.get?.('LOGGED_IN') === 'boolean' ? {loggedIn:window.ytcfg.get('LOGGED_IN')} : null",
+            label="YouTube login status",
+        )
         if not value["loggedIn"]:
             raise RuntimeError("browser profile is not logged in; run: python fetch.py --login")
 
@@ -549,13 +582,20 @@ class BrowserSession:
         try:
             self._new_tab("https://www.youtube.com/results?search_query=" + quote(video_id))
             self._check_login()
-            self._wait("id => !!document.querySelector('a[href*=\"watch?v=' + id + '\"]')", [video_id])
+            self._wait(
+                "id => !!document.querySelector('a[href*=\"watch?v=' + id + '\"]')",
+                [video_id],
+                label=f"search result for {video_id}",
+            )
             self._eval(_INSTALL_CAPTURE_JS, [video_id])
             selector = "a#video-title[href*='watch?v=" + video_id + "']"
             # 原生点击走 YouTube 的站内导航，保留预先安装的静音和响应捕获逻辑。
             self._command("tab select " + self._page + "\nclick " + selector)
-            self._wait("() => !!window.__theoCaptions && location.pathname === '/watch'")
-            self._state = self._wait(_PLAYER_STATE_JS, [video_id])
+            self._wait(
+                "() => !!window.__theoCaptions && location.pathname === '/watch'",
+                label=f"navigation to watch page for {video_id}",
+            )
+            self._state = self._wait(_PLAYER_STATE_JS, [video_id], label=f"player state for {video_id}")
             self._page_vid = video_id
             if self._state["status"] == "LOGIN_REQUIRED":
                 raise RuntimeError("LOGIN_REQUIRED: " + self._state["reason"])
@@ -569,7 +609,7 @@ class BrowserSession:
         try:
             self._new_tab(channel_url)
             self._check_login()
-            items = self._wait(_CHANNEL_VIDEOS_JS, [limit])
+            items = self._wait(_CHANNEL_VIDEOS_JS, [limit], label="channel video list")
             for _ in range(5):
                 if len(items) >= limit:
                     break
