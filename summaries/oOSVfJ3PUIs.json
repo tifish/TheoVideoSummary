@@ -1,0 +1,94 @@
+{
+  "id": "oOSVfJ3PUIs",
+  "title_zh": "我最爱的新 Agent Skill：用 catch up 无痛接续或自动清理旧线程",
+  "tldr": "Theo 介绍了他每天多次使用、甚至在同一线程反复调用的 catch up skill（已发布到 GitHub 的 tstack 仓库）：它通过核对最新 main 分支与 GitHub 状态，自动关闭、清理并归档已过时的线程，或对仍需推进的任务完成 rebase 并输出 15 秒可读的 ELI5 摘要。Theo 认为，在每天并行处理 200+ 条线程的工作流里，保护开发者的注意力比单纯让 Agent 自动写代码更重要。",
+  "conclusions": [
+    {
+      "t": "06:39",
+      "text": "Theo 认为，即使把整条旧线程的聊天记录直接放进大脑也不足以接续工作：在每天合并数十甚至上百个 PR 的仓库里，14 小时到两三天后外部环境就可能变化，必须先核对最新 main 分支、PR 与队友进度，否则容易在队友（如 Julius）已修复的问题上白烧 token 和精力。"
+    },
+    {
+      "t": "08:19",
+      "text": "Theo 建议把日常协作中打字慢且反复发送的提示词沉淀为 skill；他反对使用 /skill 手动斜杠触发（容易在多种 harness 中出错、把后续文本重复当参数且无法叠加多个 skill），主张把 description 纯粹用作自然语言触发器（如 catch up / catch me up）。"
+    },
+    {
+      "t": "11:38",
+      "text": "Theo 强调，让 Agent 清理线程启动的后台资源（dev server、watcher、tunnel、临时数据库等）时必须严格按记录的句柄关闭，绝不能按端口、进程名或模式匹配；他用 T3 Code 开发 T3 Code 时，连最聪明的模型也曾因此误杀真实运行中的 T3 Code 实例。"
+    },
+    {
+      "t": "12:11",
+      "text": "Theo 判断，catch up 最核心的价值在于 drop（自动弃用清理）路径：据他估算，收到 catch up 的线程中有超过一半因不再需要而直接关闭 PR、清理资源并调用 settle 消失，大幅降低了并行任务带来的认知负荷与界面噪音。"
+    },
+    {
+      "t": "16:08",
+      "text": "Theo 明确反对把 catch up 这类流程写进全局 AGENTS.md 或 CLAUDE.md：如今全局文件应尽量接近空白，只保留始终生效的偏好与硬性禁忌（类比环境变量或开机常驻进程），而 skill 是按需执行一次的工作流脚本。"
+    },
+    {
+      "t": "18:53",
+      "text": "对比开发者 Potato 的同类 skill，Theo 认为只总结「自上次发言以来的进展」不够实用（用户往往连自己上次说了什么都忘了），且其习惯启用 disable model invocation 强制斜杠调用，会导致输入翻倍并阻碍 skill 组合，因此不推荐作为起点。"
+    },
+    {
+      "t": "21:07",
+      "text": "Theo 建议不要把他的 Markdown 文件当成金科玉律直接照搬，而应把仓库链接交给 Agent，提取其「核对现实状态 + 自动降噪」的思路，改写成适配自身工具链与团队习惯的 skill。"
+    }
+  ],
+  "key_points": [
+    {
+      "t": "00:00",
+      "text": "开场指出许多人的 Agent skills 并不实用，值得定期审计；Theo 已将自己的 skills 开源到 GitHub 的 tstack 仓库，本视频不讲 full send、council 等自主执行类 skill，而是聚焦每天多次调用的 catch up。"
+    },
+    {
+      "t": "02:48",
+      "text": "展示 T3 Code 收件箱式多线程工作流：Theo 此前累计 settle 约 2,900 条线程，最近 4 天又处理了 250 条；配合 snooze 延后、默认隐藏运行中线程、Cmd+Enter 发送并切到下一条、Cmd+Shift+S 快速 settle 来管理高并发任务。"
+    },
+    {
+      "t": "05:33",
+      "text": "演示日常痛点：随手开启大量线程后，很快会忘记某条线程（如 bulk apply snooze options、gate tab completion）的起因与进度，单靠翻阅冗长历史记录重新建立上下文成本过高。"
+    },
+    {
+      "t": "08:52",
+      "text": "说明 catch up 的触发与授权边界：仅由自然语言 catch up / catch me up 触发；授权 Agent 关闭该线程自己的 PR 和 issue、给队友留交接评论、使用 --force-with-lease rebase、清理关联资源并在弃用时 settle，但严禁合并或关闭队友的 PR。"
+    },
+    {
+      "t": "09:26",
+      "text": "拆解有效性核查四步法：先 fetch 最新 origin 并对照 live GitHub 与默认分支检查——PR 是否已合并/关闭、问题在默认分支上是否仍存在、核心队友是否已推进得更靠前、以及是否仍值得用户关注；仅证据确凿时才选 drop，边界情况一律选 continue。"
+    },
+    {
+      "t": "10:33",
+      "text": "详解 drop 路径：关闭过时 PR/issue 并附一句原因；若因队友 PR 而关闭，需在对方 PR 下留言附链接并提醒「若不会合并请直接告知」；随后仅按句柄停掉关联任务、保留共享数据与用户脏工作区文件、取消监听 PR，无报错则最后调用 t3_thread_organize 执行 settle（失败则汇报阻塞点并保持未 settle）。"
+    },
+    {
+      "t": "12:47",
+      "text": "详解 continue 路径：先基于最新 main rebase（若目标仍成立但实现不再合适，则停下给出简短重写路径），保持未 settle 并输出 15 秒可扫读的 ELI5 摘要（禁止流水账式 commit log 或 diff），包含四部分：是什么与为何重要、现状与链接/CI/审查状态、剩余阻塞项列表、以及唯一推荐的下一步。"
+    },
+    {
+      "t": "13:52",
+      "text": "实战演示两个旧线程：移动端冷启动线程汇报 main 已合入 2 项改进，但本 PR 仍可减少 2 次网络请求，建议缩小范围至直连路径；SQLite 吞吐线程不到 1 分钟给出结果，指出已合入的 2 项修复使流式写入降低 40.3%，本 PR 可再降 35% 但增加断电丢数据风险，因此维持暂缓待 nightly 包含已合入修复后再复测。"
+    },
+    {
+      "t": "15:34",
+      "text": "回应观众疑问：说明 catch up 同样适用于曾派生并合并 50+ 个 PR 的「巨型线程」（如 fix 10x runtime），并解释 AGENTS.md/CLAUDE.md（全局偏好与禁忌）与 skills（按需执行的工作流脚本）的区别。"
+    },
+    {
+      "t": "17:46",
+      "text": "演示巨型线程收尾：catch up 会延续上下文再次请 Neon 与 Fable 复核；因 Neon 较慢，Theo 手动指令跳过后 Agent 取消评审、关闭被取代的 PR 并 settle；他也顺带吐槽 GPT-6.3 Astra 忘了关闭不再需要的定时 dash 更新。"
+    },
+    {
+      "t": "19:58",
+      "text": "演示 bulk apply snooze options 线程：面对大幅落后 main 的 PR，catch up 自动确认仍需推进、解决冲突、调用测试 skill 验证，并清晰说明其修复了 apply to all using default 及部分机器未更新时无法选择 GPT-6.3 Astra 的问题；Theo 称自己曾在单条线程连续使用 4 次 catch up。"
+    }
+  ],
+  "takeaways": [
+    "把日常高频重复的「核对最新仓库状态 + 判断继续或弃用 + 输出简明摘要」封装为按需触发的 catch up 类 skill，不要将其塞进全局 AGENTS.md 或 CLAUDE.md。",
+    "为长期搁置的并行任务设定清晰的两条分支：证据确凿已过时则自动关闭 PR、在队友替代 PR 下留交接提醒并归档；仍需推进则先基于最新默认分支 rebase，再要求 Agent 输出「是什么 / 现状 / 剩余项 / 唯一推荐下一步」四段式 15 秒速览。",
+    "让 Agent 清理 dev server、watcher 等后台进程时，要求其严格记录并按句柄终止，禁止按端口或进程名批量查杀，避免误杀本地正在运行的编辑器或工具实例。",
+    "参考他人的 skill 时不要直接照搬 Markdown 原文，可把链接交给 Agent，结合自己的工作流与工具链改写，并优先使用自然语言触发以便与其他 skill 组合。"
+  ],
+  "tags": [
+    "开发工作流",
+    "T3 Code",
+    "提示工程",
+    "代码审查"
+  ],
+  "sponsor": "CodeRabbit"
+}

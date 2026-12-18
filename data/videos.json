@@ -675,7 +675,20 @@
       "transcript": "transcripts/B8VvqTBBnYE.txt",
       "transcript_attempts": 0,
       "added_at": "2026-12-16T23:34:32+00:00"
+    },
+    "oOSVfJ3PUIs": {
+      "id": "oOSVfJ3PUIs",
+      "title": "My New Favorite Skill Is Effortless",
+      "url": "https://www.youtube.com/watch?v=oOSVfJ3PUIs",
+      "upload_date": "20261217",
+      "published": "2026-12-17T13:00:34+00:00",
+      "duration": 1331,
+      "thumbnail": "https://i.ytimg.com/vi/oOSVfJ3PUIs/mqdefault.jpg",
+      "description": "This time, my new favorite skill isn't just something that runs autonomously, it helps you get back into the loop so you can finish problems that you put off solving\n\nThank you Coderabbit for sponsoring! Check them out at: https://soydev.link/coderabbit\n\nWant to sponsor a video? Learn more here: https://soydev.link/sponsor-me\n\nCheck out my Twitch, Twitter, Discord more at https://t3.gg\n\nS/O @Ph4seon3  for the awesome edit 🙏\n\n#ai #skills #programming #coding",
+      "transcript": "transcripts/oOSVfJ3PUIs.txt",
+      "transcript_attempts": 0,
+      "added_at": "2026-12-18T05:54:29+00:00"
     }
   },
-  "last_fetch": "2026-12-16T23:34:34+00:00"
+  "last_fetch": "2026-12-18T05:54:32+00:00"
 }
