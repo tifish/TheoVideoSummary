@@ -688,7 +688,20 @@
       "transcript": "transcripts/oOSVfJ3PUIs.txt",
       "transcript_attempts": 0,
       "added_at": "2026-12-18T05:54:29+00:00"
+    },
+    "XR8DKGE-fMM": {
+      "id": "XR8DKGE-fMM",
+      "title": "/swarm is amazing (kinda)",
+      "url": "https://www.youtube.com/watch?v=XR8DKGE-fMM",
+      "upload_date": "20261218",
+      "published": "2026-12-19T01:23:06+00:00",
+      "duration": 1588,
+      "thumbnail": "https://i.ytimg.com/vi/XR8DKGE-fMM/mqdefault.jpg",
+      "description": "Swarms are a hot topic right now, but when should you actually be using them? Let's talk about it\n\nThank you Depot for sponsoring! Check them out at: https://soydev.link/depot\n\nWant to sponsor a video? Learn more here: https://soydev.link/sponsor-me\n\nCheck out my Twitch, Twitter, Discord more at https://t3.gg\n\nS/O @Ph4seon3 for the awesome edit 🙏\n\n#ai #skills #programming #coding",
+      "transcript": "transcripts/XR8DKGE-fMM.txt",
+      "transcript_attempts": 0,
+      "added_at": "2026-12-19T23:36:36+00:00"
     }
   },
-  "last_fetch": "2026-12-18T23:22:21+00:00"
+  "last_fetch": "2026-12-19T23:36:37+00:00"
 }
