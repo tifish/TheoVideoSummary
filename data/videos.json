@@ -701,7 +701,20 @@
       "transcript": "transcripts/XR8DKGE-fMM.txt",
       "transcript_attempts": 0,
       "added_at": "2026-12-19T23:36:36+00:00"
+    },
+    "8m89zd891xo": {
+      "id": "8m89zd891xo",
+      "title": "Everything I Hate About T3 Code",
+      "url": "https://www.youtube.com/watch?v=8m89zd891xo",
+      "upload_date": "20261220",
+      "published": "2026-12-20T13:00:27+00:00",
+      "duration": 3090,
+      "thumbnail": "https://i.ytimg.com/vi/8m89zd891xo/mqdefault.jpg",
+      "description": "T3 Code is my own project, but there's still plenty of things I hate about it so let's talk about every little thing I can't stand.\n\nThank you Macroscope for sponsoring! Check them out at: https://soydev.link/macroscope\n\nWant to sponsor a video? Learn more here: https://soydev.link/sponsor-me\n\nCheck out my Twitch, Twitter, Discord more at https://t3.gg\n\nS/O @Ph4seon3 for the awesome edit 🙏\n\n#ai #coding #programming #t3",
+      "transcript": "transcripts/8m89zd891xo.txt",
+      "transcript_attempts": 0,
+      "added_at": "2026-12-20T23:22:39+00:00"
     }
   },
-  "last_fetch": "2026-12-19T23:36:37+00:00"
+  "last_fetch": "2026-12-20T23:22:43+00:00"
 }

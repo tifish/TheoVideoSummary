@@ -1,0 +1,105 @@
+{
+  "id": "8m89zd891xo",
+  "title_zh": "T3 Code 深度自省：从语音、编排、多机同步到 GitHub 限流与云端沙盒的 8 大痛点",
+  "tldr": "在 T3 Code 突破 10 万 GitHub Star 与 1,500 名贡献者之际，Theo 用近一小时逐一剖析了自家产品的 8 大短板与外部枷锁，涵盖本地语音输入、Thread Groups 编排混乱、团队协作受限于订阅条款、去中心化多机同步难题、缺失原生 Computer Use、移动端应用商店审核卡脖子、GitHub API 限流以及云端沙盒缺失。尽管槽点颇多且绝不为了便捷去触碰各家 AI 订阅的服务条款，Theo 仍认为 T3 Code 是目前最契合其需求的 Agent 编程工具，并给出了用常驻本地机搭配 SSH 远程沙盒等务实过渡方案。",
+  "conclusions": [
+    {
+      "t": "06:06",
+      "text": "Theo 强调严守各家 Harness 服务条款是 T3 Code 的底线：迄今零用户在 T3 Code 正常登录 Claude、Codex、Antigravity、Cursor、Grok 后被封号（他与 Google 共同核查过所谓 Antigravity 封号案例，均系 CLI proxy 或不合规的 OpenCode ACP AGY 绑定所致）；他拒绝盗用 Codex OAuth Token 蹭云端语音，并断言任何靠规避条款做功能的 Fork 或小工具都无法做到 T3 Code 的体量而不招致封禁。"
+    },
+    {
+      "t": "11:40",
+      "text": "Theo 判断传统对话线程（Thread）模型无法胜任多 Agent 编排：当前 Labs 里的 Thread Groups 因主子线程权重扁平、子线程回传会打断用户与主线程对话而体验很差，他试用 Claude Projects 后也认为尚未跑通；他认为未来必须跳出传统线程形态，为 Agent 增加独立的「主动联系用户」通道，同时呼吁社区用截图加三句话反馈痛点，不要直接提庞大的「垃圾 PR」。"
+    },
+    {
+      "t": "18:52",
+      "text": "Theo 认为严重虚高的 API 定价卡死了 AI 编程工具的团队协作功能：他透露自己近 30 天使用 Gemini 4 Neon、GPT-6.3 Astra、Claude Fable 与 Opus 的等效 API 账单超过 $200,000，而实际订阅费仅 $2,000–$3,000/月；他判断并非只是订阅被补贴，而是 API 定价本身利润虚高，在 API 价格崩盘之前，T3 Code 无法在不放弃订阅集成且不违反「一订阅限一人」条款的前提下推出真正的多人协作线程。"
+    },
+    {
+      "t": "23:49",
+      "text": "Theo 指出纯去中心化多机架构已在配置同步和移动端性能上触及上限：新增主机常因未同步自定义 Snooze 或实验开关导致功能异常，手机在 4G 下同时与 20 台服务器建立 WebSocket 握手也非常吃力；他认为应在保留点对点定位的同时引入可移交角色的「Peer Leader」主控节点，统一托管设置、线程元数据并代理多机连接，这也是迈向云端化的必要前提。"
+    },
+    {
+      "t": "27:42",
+      "text": "Theo 坦言自己对补齐 T3 Code 原生 Computer Use 动力下降，是因为他日常使用的开源浏览器 Ardia（基于 Helium，定位 Arc 与 Dia 的精神续作）直接向 Agent 暴露了 CLI，可后台操控浏览器，体验胜过所有 Chrome 扩展与通用桌面控制（仅次于 OpenAI 的 Skydive）；同时他批评 Codex 的 Computer Use 会在线程停止时锁死其他线程，明确拒绝交付仅限 Mac 或锁线程的半成品，而是继续与开源跨平台驱动 CUA 合作内置。"
+    },
+    {
+      "t": "30:29",
+      "text": "Theo 痛批 Google Play（最差、审核更慢且拒审理由模糊）与 Apple App Store（制定苛刻政策并被 Google 拙劣抄袭）正在系统性拖慢 AI 软件开发革命：尽管 T3 Code 移动端（React Native + Expo）被 MacStories 评为 iPhone Duo 榜首效率应用，但仅 +17/-7 行的原生修复就会卡住 JS 热更新 2 天到 3 周、iOS 过半用户收到更新需超一周且无法回滚，导致 T3 Code 的跨机一键更新唯独管不了手机。"
+    },
+    {
+      "t": "38:16",
+      "text": "Theo 认为开源并深度绑定 GitHub 已成为拖慢 T3 Code 迭代的最大外部瓶颈：即使每合入 1 个 PR 就关闭 4 个以上，仓库仍积压 3,300 个待处理 PR，仅拉取数据就需约 200 倍于 GitHub 单小时限额的 API 点数（个人 REST/GraphQL 各 5,000 点，建 GitHub App 也仅 15,000 点/小时）且无法付费扩容；他们被 GitHub 限流卡住的频率已高于 Claude 与 Codex 额度上限，被迫镜像分流到 Git Cafe 和 TanStack Source。"
+    },
+    {
+      "t": "44:23",
+      "text": "Theo 批评部分竞品诱导用户复制一次性 setup token 并克隆到云端集群以支持 Claude Code/Codex 云沙盒，预测一旦做大就会被封号；他推荐当前最合规、性价比最高的过渡方案是自备一台 24/7 常驻的廉价主机（如 $500 二手工作站或 2 核 8GB 内存的 2017 款 MacBook Pro 即可并行跑 20 个 Agent）运行 Agent，再通过 Skill 让其 SSH 到 Boat 等云端 VM 按需借用算力（他已在 Boat 花费约 $1,600 跑了超 8,000 小时 XL 实例、同时运行 55 台 VM / 1.8TB 内存）。"
+    }
+  ],
+  "key_points": [
+    {
+      "t": "00:00",
+      "text": "开场回顾里程碑：T3 Code 突破 10 万 GitHub Star、汇集超 1,500 名贡献者，但 Theo 认为外界评价过于客气，决定系统盘点自己每天在产品中看到的各类问题。"
+    },
+    {
+      "t": "03:17",
+      "text": "痛点 1（语音输入）：T3 Code 因没有云端和付费订阅只能在本地转写，断句与实时转录远不如 Claude Code 和 Codex 的云端语音及双向语音模式；团队缺乏重度语音用户专职打磨，且绝不会违规盗用 Codex OAuth Token。"
+    },
+    {
+      "t": "07:46",
+      "text": "痛点 2（Thread Groups 线程分组）：演示 Settings/Labs 中的实验性分组功能，用 GPT-6.3 Astra 在多台跨系统机器上拉起 GPT-6.2 Soul、Opus 5.5、Gemini 4 Neon 线程，但指出它在多任务并发时缺乏层级区分、主线程易被子线程回传打断，甚至要另开看板线程跟踪进度。"
+    },
+    {
+      "t": "13:19",
+      "text": "编排反思与社区建议：评价 Claude Projects 同样尚未成型，提出应探索跳出传统线程模型的新交互；坦言此前几乎回滚了他人提交的全部 Groups 改动，呼吁社区用截图加三句话描述问题，勿提交庞大的低质量 PR。"
+    },
+    {
+      "t": "14:58",
+      "text": "痛点 3（团队协作）：以 Atlassian 重度使用 T3 Code 推动 Bitbucket/Jira 集成为背景，解释为何难以做出类似 Slack `@claude` 的多人共享线程；演示实验性 Guest 分享（访客提议消息后由订阅本人点击 Send 以合乎单人条款），并披露超 20 万美元月等效 API 账单导致现阶段无法靠 API 计费做团队版。"
+    },
+    {
+      "t": "21:03",
+      "text": "痛点 4（多机配置与移动端连接）：以新接入的 GM Big 主机为例，展示自定义 Snooze 和实验开关未跨机同步（提示「Mixed across selected environments」）导致线程分组失效的问题，同时指出手机 4G 并发连接 20 台服务器的握手瓶颈，提出引入 Peer Leader 主控节点方案。"
+    },
+    {
+      "t": "25:30",
+      "text": "痛点 5（原生 Computer Use 缺失）：说明目前仍需依赖 Codex Computer Use（甚至共享其 MCP 给 Claude）或 Claude Chrome 扩展，正与开源跨平台驱动 CUA 团队推进内置集成，并分享基于 Helium 的开源浏览器 Ardia 通过 CLI 操控网页的流畅体验。"
+    },
+    {
+      "t": "29:22",
+      "text": "痛点 6（移动端与商店审核）：盛赞 Julius 主导的 React Native 移动端体验（登顶 MacStories 的 iPhone Duo 推荐），但以一次 +17/-7 行的 iOS 闪烁 Bug 原生修复被迫改写 JS 绕路为例，痛陈 Apple 与 Google 审核周期、涉代码执行类目审查、超一周推送延迟和无法回滚对跨端一致性的掣肘。"
+    },
+    {
+      "t": "36:02",
+      "text": "痛点 7（GitHub 依赖与限流）：列举无私有 PR、CDN 与 Actions 不可靠、Releases 分页把 Nightly 顶掉导致远程更新失效等痛点，重点剖析 3,300 个待处理 PR 撞上严苛 API 速率限制的困境，以及通过 GitHub App、Git Cafe 镜像与 TanStack Source 分流只读流量的自救方案。"
+    },
+    {
+      "t": "42:44",
+      "text": "痛点 8（云端沙盒缺失）：回应呼声最高的「Run in Cloud」，拆解两大核心障碍——去中心化架构下沙盒休眠会丢线程（需常驻顶层环境用 SQLite 存历史与快照），以及在云端代配用户 Claude Code/Codex 登录态违反服务条款。"
+    },
+    {
+      "t": "45:31",
+      "text": "合规过渡方案与商业化展望：演示用语音让本地常驻 Agent 通过 Skill SSH 到 Boat（boat.dev，Theo 已投资并重度使用）按需调度 55 台 VM 做性能压测；建议用几百美元二手主机或旧笔记本装 Linux/Ubuntu/Omarchy（或未来的 T3 OS）搭配云沙盒，并明言打磨完善后的云端算力将是 T3 Code 未来的核心变现方式。"
+    },
+    {
+      "t": "50:31",
+      "text": "总结收尾：尽管花近一小时吐槽了自家软件的诸多不足，Theo 仍坚信 T3 Code 是目前最能满足其需求的 Agent 编程工具，感谢团队与贡献者并承诺保持挑剔、持续打磨。"
+    }
+  ],
+  "takeaways": [
+    "避免使用靠克隆一次性 setup token 或代理劫持 OAuth Token 来为第三方/云端工具蹭订阅额度的方案，以免违反 Claude Code、Codex、Antigravity 等平台的服务条款导致封号。",
+    "若想在合规前提下获得大算力沙盒，可用一台闲置旧笔记本或几百美元二手主机作为 24/7 常驻本地机运行 Agent，再通过 Skill 让其按需 SSH 连接到 Boat 等云端 VM 执行重负载构建或压测。",
+    "在 T3 Code 原生 Computer Use 正式落地前，若有网页自动化需求，可关注向 Agent 暴露 CLI 的开源浏览器（如 Ardia），或通过共享 Codex Computer Use MCP、启用 Claude Chrome 扩展过渡。",
+    "向开源 AI 工具反馈交互设想时，避免在维护者尚未定型方向前直接提交庞大的 AI 生成 PR，优先用截图配合简短文字说明具体痛点与核心思路。",
+    "维护高活跃度开源仓库并配合 Agent 批量处理 PR 时，尽早切换至 GitHub App 提升速率上限（最高 15,000 点/小时）、精简 GraphQL/REST 查询点数，并评估使用镜像源分流只读流量。"
+  ],
+  "tags": [
+    "T3 Code",
+    "开发工作流",
+    "订阅与定价",
+    "Computer Use",
+    "语音输入",
+    "移动开发"
+  ],
+  "sponsor": "Macroscope"
+}
