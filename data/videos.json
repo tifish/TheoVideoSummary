@@ -714,7 +714,20 @@
       "transcript": "transcripts/8m89zd891xo.txt",
       "transcript_attempts": 0,
       "added_at": "2026-12-20T23:22:39+00:00"
+    },
+    "4I3xRJ5xwtA": {
+      "id": "4I3xRJ5xwtA",
+      "title": "It finally happened...",
+      "url": "https://www.youtube.com/watch?v=4I3xRJ5xwtA",
+      "upload_date": "20261221",
+      "published": "2026-12-21T18:43:19+00:00",
+      "duration": 1485,
+      "thumbnail": "https://i.ytimg.com/vi/4I3xRJ5xwtA/mqdefault.jpg",
+      "description": "Dario may have said 90% of code would be written by agents two years ago, but it finally happened, so lets talk about it.\n\nThank you to Apify for Sponsoring! Check them out at https://soydev.link/apify and use Code: THEOMCP for $25 in Apify credits! \n\nWant to sponsor a video? Learn more here: https://soydev.link/sponsor-me\n\nCheck out my Twitch, Twitter, Discord more at https://t3.gg\n\nS/O @Ph4seon3 for the awesome edit 🙏\n\n#ai #programming #coding",
+      "transcript": "transcripts/4I3xRJ5xwtA.txt",
+      "transcript_attempts": 0,
+      "added_at": "2026-12-21T22:43:33+00:00"
     }
   },
-  "last_fetch": "2026-12-20T23:22:43+00:00"
+  "last_fetch": "2026-12-21T22:43:35+00:00"
 }
