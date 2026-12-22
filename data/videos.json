@@ -727,7 +727,20 @@
       "transcript": "transcripts/4I3xRJ5xwtA.txt",
       "transcript_attempts": 0,
       "added_at": "2026-12-21T22:43:33+00:00"
+    },
+    "ezKv7ToxU60": {
+      "id": "ezKv7ToxU60",
+      "title": "Opus is back on top?",
+      "url": "https://www.youtube.com/watch?v=ezKv7ToxU60",
+      "upload_date": "20261221",
+      "published": "2026-12-22T06:33:49+00:00",
+      "duration": 2506,
+      "thumbnail": "https://i.ytimg.com/vi/ezKv7ToxU60/mqdefault.jpg",
+      "description": "Anthropic released Claude Opus 5.6 today, and I got early access to use it, let's see what it can do\n\nThank you to Coderabbit for Sponsoring! Check them out at https://soydev.link/coderabbit\n \nWant to sponsor a video? Learn more here: https://soydev.link/sponsor-me\n\nCheck out my Twitch, Twitter, Discord more at https://t3.gg\n\nSlopwater: https://games.tslop.org/\n\nS/O @Ph4seon3 for the awesome edit 🙏\n\n#ai #programming #coding",
+      "transcript": "transcripts/ezKv7ToxU60.txt",
+      "transcript_attempts": 0,
+      "added_at": "2026-12-22T23:47:44+00:00"
     }
   },
-  "last_fetch": "2026-12-22T00:56:58+00:00"
+  "last_fetch": "2026-12-22T23:47:46+00:00"
 }

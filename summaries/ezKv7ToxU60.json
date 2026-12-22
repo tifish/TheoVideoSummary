@@ -1,0 +1,101 @@
+{
+  "id": "ezKv7ToxU60",
+  "title_zh": "Opus 5.6 实测：上限重回第一，但沟通体验和文案拉胯",
+  "tldr": "Theo 认为 Anthropic 新发布的 Claude Opus 5.6 凭借惊人的性能优化、复杂工程与创意上限重新夺回综合最强宝座，但它的交互沟通、信息层级、体感速度与产品文案明显不如 GPT-6.3 Astra 和 Gemini Neon。精简冗余的 CLAUDE.md 并配合 T3 Code 后台消化长任务后，Theo 决定将日常主力切换回 Opus 5.6 High。",
+  "conclusions": [
+    {
+      "t": "38:33",
+      "text": "Theo 判断 Claude Opus 5.6 再次成为综合能力最强的日常模型，并决定将主力切回 Opus 5.6 High：它比 GPT-6.3 Astra 更能啃硬骨头、长任务专注度更高，但速度和沟通质感落后；他认为 OpenAI 与 Anthropic 过去“前者上限高、后者更好聊有品味”的角色已几乎互换。"
+    },
+    {
+      "t": "03:58",
+      "text": "Theo 结合 Slopolytics（Artificial Analysis 数据）指出，Opus 5.6 相对 5.5 维持原价且全面领跑，其中 Opus 5.6 xhigh 与 Astra xhigh 成本相近但得分高出一大截，表现也强于最贵的 Fable 且比最便宜的 Fable 更省钱；同步发布的 Sonnet 5.6 虽单 token 半价，但整体表现不够突出且偏烧 token。"
+    },
+    {
+      "t": "06:44",
+      "text": "在 Cursor Bench（重新允许测试 Astra）中，GPT-6.3 Astra high 超过了除 Max 外的全部 Opus 5.6 档位，而 Opus Max 成本过高不值得用；Theo 实测也认为 Opus 5.6 虽然 TPS 更高，但耗 token 更多、回合衔接偏慢，明确建议不要用 Max 档，日常用 High、需要深挖时偶尔开 XHigh。"
+    },
+    {
+      "t": "16:06",
+      "text": "Theo 认为 Opus 5.6 在性能优化领域已反超此前首选的 Gemini Neon：在 TS Rust 上，Astra 难有进展、Neon 提速约 2 倍，Opus 5.6 直接提速 4.5 倍、体积缩至 1/4；它还将 TS Rust 与整个 V8 引擎移植到 Anthropic 新发布的冷门语言 Rattle（并在部分场景跑赢原版 V8），并在已反复压榨过的 T3 Code 中合并 27 个性能 PR（如超大 PR 加载从近 6 秒降至 2 秒以内）。"
+    },
+    {
+      "t": "23:13",
+      "text": "Theo 批评 Opus 5.6 的信息层级、沟通风格与产品文案（slop copy）极差，常漏报关键上下文（如评测缺少 shell 权限导致掉分超 10% 却藏在中间段落里）；但清空 CLAUDE.md 中大量自定义说话偏好、UI 与子 Agent 细则后体验大幅好转，他强烈建议用户先删掉臃肿的 CLAUDE.md。"
+    },
+    {
+      "t": "24:53",
+      "text": "Opus 5.6 在云端无人值守迭代 4 天加约 20 条短提示生成的 WebGPU/Unreal Engine 5.9 游戏 Slopwater 让 Theo 震撼到认为达到 Steam 商业水准；但其 3D 贴图/空气墙失误多于 Astra 且人物建模很差，Theo 建议游戏开发用 Opus 5.6 做创意与总规划，由更稳定的 Astra 负责实现。"
+    },
+    {
+      "t": "08:56",
+      "text": "Theo 指出 Opus 5.6 仍无法理解视频音频，代码审查虽较上代大幅跃升但彻底程度仍略逊于 GPT-6.3 Astra，因此在实战中让 Opus 5.6 主导编码与剪辑、由 Astra 负责代码审查和视频音频节奏校对，效果最稳。"
+    }
+  ],
+  "key_points": [
+    {
+      "t": "00:00",
+      "text": "回顾 2025 年底 Opus 4.5 改写编程方式及 2026 年 Gemini Neon、GPT-6.3 Astra 领跑的背景，介绍 Anthropic 推出 Opus 5.6 与 Sonnet 5.6 并首次提供无干预抢先体验，坦言自己经历了从极度反感到被能力震撼的反转。"
+    },
+    {
+      "t": "03:58",
+      "text": "梳理官方发布与 Slopolytics 基准数据：Opus 5.6 涨智不涨价，xhigh 性价比领先 Astra xhigh 与 Fable；Sonnet 5.6 虽单价减半但综合表现偏弱且耗 token。"
+    },
+    {
+      "t": "05:05",
+      "text": "解读 Anthropic 假期将订阅额度临时翻倍至 2 倍（至 1 月 3 日）的算力经济逻辑（利用假期闲置的企业级 API GPU），以及 Opus 5.6 独有的保守 AI 研究/LLM 预训练安全护栏。"
+    },
+    {
+      "t": "06:10",
+      "text": "对比官方基准（除商业工作流仍由 Neon 胜出外全面领先）与 Cursor Bench 差异，并解读浏览器内构建 Linux 虚拟电脑实验（10 分钟内 5 次成 3 次，12 小时版启动 35 秒对比 5.5 的 2 分钟），指出其截止时间意识显著改善但体感偏慢。"
+    },
+    {
+      "t": "08:23",
+      "text": "评估视觉与视频能力：Opus 5.6 能独立剪辑本期开场预告片，但依然不能处理音频，需通过向支持音频的 Astra 提问来校准剪辑节奏。"
+    },
+    {
+      "t": "10:01",
+      "text": "展示前端与设计表现：无需 3D 库手写零重力交互播放按钮、T3 Code 滚动下落首页与 whichai.dev 上的动效页面，称其擅长利用纵向空间与创意交互；并提到自建审查基准大涨源于模型更愿调用工具核验。"
+    },
+    {
+      "t": "12:46",
+      "text": "剖析沟通与文案槽点：在 Lakebed 测试中出现缺乏上下文的生硬回复（如“Your yes is in work”）；在同上下文历史基准提案对比中，Opus 5.6 不交代检索过程，明显不如 Astra（明确列出遍历 1825 个线程标题、59 个对话与原始 commit）和 Neon 清晰，且爱在页面塞满废话文案。"
+    },
+    {
+      "t": "16:06",
+      "text": "演示编译器与运行时极限任务：将 TS Rust 提速 4.5 倍、体积缩小 4 倍；完整移植至 Anthropic 新推出的冷门语言 Rattle 并改写为原生语法（产出 TS Rattle npm 包）；甚至重写整个 V8 引擎至 Rattle 且在部分场景跑赢原版 V8。"
+    },
+    {
+      "t": "17:45",
+      "text": "展示真实工程项目收益：用 Opus 5.6 开 swarm 审计 T3 Code 性能，36 个 PR 已合并 27 个，解决卡死 MCP 阻塞 Claude 线程启动、Playwright/Chrome DevTools MCP 拖慢 Codex 线程，以及超大 PR 加载从近 6 秒降至 2 秒内等问题。"
+    },
+    {
+      "t": "19:23",
+      "text": "复盘在 Claude Code Desktop 开发 Slopwater（云端跑 4 天、无源码权限却晚报）和 TS Rust 汇报中暴露的信息披露短板，并演示大幅精简 CLAUDE.md（删除说话风格、UI 与子 Agent 细则）后交互体验显著改善。"
+    },
+    {
+      "t": "24:53",
+      "text": "实机试玩 Opus 5.6 独立生成的 WebGPU 与 Unreal Engine 5.9 游戏 Slopwater（支持手柄/HDR、MacBook 浏览器 120 FPS、26 个奇观与日蚀/出水粒子过渡），同时指出灯塔蜘蛛源自《Keeper》训练数据、3D 贴图/碰撞易错且人物建模极差。"
+    },
+    {
+      "t": "35:49",
+      "text": "汇总负面清单（隐藏评测工具权限差异、速度慢且 Max 不可用、预告片台词极度尴尬），并总结称结合 2 倍假期额度与 T3 Code 后台长任务体验，决定将日常默认模型切回 Opus 5.6 High。"
+    }
+  ],
+  "takeaways": [
+    "启用 Opus 5.6 前先精简或清空 CLAUDE.md 中的语气偏好、禁用词与冗长子 Agent 规则，只保留最基本的身份背景和 PR 规范，以免与 Anthropic 新版系统提示词冲突。",
+    "日常优先使用 Opus 5.6 High，复杂难题偶尔切 XHigh，避免使用极慢且成本失控的 Max 推理档。",
+    "采用多模型分工：让 Opus 5.6 负责高难度性能优化、前沿原型探索与整体规划，由 GPT-6.3 Astra 负责代码审查、3D 细节落地及带音频的视频节奏校验。",
+    "避免直接采用 Opus 5.6 撰写的面向用户产品文案或宣传语，上线前务必人工改写或交由其他模型润色。",
+    "让 Opus 5.6 编排子 Agent 或跑评测时，明确要求其把工具权限差异、阻塞项和产物链接置顶汇报，防止关键信息被埋在长段正文里。"
+  ],
+  "tags": [
+    "Opus 5.6",
+    "Claude",
+    "Anthropic",
+    "模型评测",
+    "性能优化",
+    "提示工程"
+  ],
+  "sponsor": "CodeRabbit"
+}
