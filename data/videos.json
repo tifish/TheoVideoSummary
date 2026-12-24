@@ -740,7 +740,20 @@
       "transcript": "transcripts/ezKv7ToxU60.txt",
       "transcript_attempts": 0,
       "added_at": "2026-12-22T23:47:44+00:00"
+    },
+    "vndWIXZtD1A": {
+      "id": "vndWIXZtD1A",
+      "title": "If you have a Claude sub, watch this",
+      "url": "https://www.youtube.com/watch?v=vndWIXZtD1A",
+      "upload_date": "20261224",
+      "published": "2026-12-24T16:46:30+00:00",
+      "duration": 2321,
+      "thumbnail": "https://i.ytimg.com/vi/vndWIXZtD1A/mqdefault.jpg",
+      "description": "The Claude team is giving everyone a 2x Usage run through the new year so lets break down how you can use it to maximize your work before it goes away\n\nThank you Blacksmith for sponsoring! Check them out at: https://soydev.link/blacksmith\n\nWant to sponsor a video? Learn more here: https://soydev.link/sponsor-me\n\nCheck out my Twitch, Twitter, Discord more at https://t3.gg\n\nS/O @Ph4seon3 for the awesome edit 🙏\n\n#ai #programing #coding",
+      "transcript": "transcripts/vndWIXZtD1A.txt",
+      "transcript_attempts": 0,
+      "added_at": "2026-12-24T23:34:45+00:00"
     }
   },
-  "last_fetch": "2026-12-23T23:08:34+00:00"
+  "last_fetch": "2026-12-24T23:34:48+00:00"
 }
